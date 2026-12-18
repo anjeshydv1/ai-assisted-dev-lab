@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1020" />
+    <meta
+      name="description"
+      content="An interactive, data-driven dashboard exploring lifestyle and technology trends in a 103-response student survey."
+    />
+    <title>Student Survey | Lifestyle &amp; Technology Trends</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+        <a class="brand" href="#overview" aria-label="Student Survey home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 19V9.5L12 5l8 4.5V19M8 19v-5h8v5M3 19h18" />
+              <path d="M9 10.5h.01M15 10.5h.01" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>Insight<span>Lab</span></strong>
+            <small>STUDENT SURVEY</small>
+          </span>
+        </a>
+
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="side-nav">
+          <a class="nav-link active" href="#overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            Overview
+          </a>
+          <a class="nav-link" href="#technology">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
+            AI &amp; technology
+          </a>
+          <a class="nav-link" href="#skills">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+            Programming skills
+          </a>
+          <a class="nav-link" href="#preferences">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72M18.36 5.64 5.64 18.36"/></svg>
+            Student preferences
+          </a>
+          <a class="nav-link" href="#entertainment">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 16v-5m4 5V7m4 9v-8m4 8v-3"/></svg>
+            Sports &amp; entertainment
+          </a>
+          <a class="nav-link" href="#lifestyle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3l2-7 4 14 2-7h7"/></svg>
+            Lifestyle analysis
+          </a>
+          <a class="nav-link" href="#insights">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 4h4m-2-20a7 7 0 0 0-4 12.75c.6.4 1 1 1 1.75h6c0-.75.4-1.35 1-1.75A7 7 0 0 0 12 2Z"/></svg>
+            Smart insights
+          </a>
+          <a class="nav-link" href="#explorer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg>
+            Data explorer
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="source-card">
+            <span class="source-pulse"></span>
+            <div><strong>Live CSV source</strong><small>Class survey.csv</small></div>
+          </div>
+          <div class="sidebar-foot">Built for curious minds <span>✦</span></div>
+        </div>
+      </aside>
+
+      <main class="main-shell">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="menu-button" aria-label="Open navigation" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="breadcrumb"><span>Workspace</span><b>/</b><strong>Survey analytics</strong></div>
+          <div class="topbar-actions">
+            <span class="live-status"><i></i> DATA CONNECTED</span>
+            <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle light and dark mode">
+              <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.3A8.5 8.5 0 0 1 8.7 3.6 8.5 8.5 0 1 0 20.4 15.3Z"/></svg>
+              <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            </button>
+            <div class="avatar" aria-label="Student survey dashboard">S</div>
+          </div>
+        </header>
+
+        <div class="content">
+          <section class="page-heading" id="overview">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> STUDENT PULSE · 2026</div>
+              <h1>Student Lifestyle <span>&amp;</span><br class="mobile-break" /> Technology Trends</h1>
+              <p class="heading-copy">A closer look at what students learn, use, love, and how they spend their time.</p>
+            </div>
+            <div class="report-meta">
+              <span class="meta-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+              <div><small>SURVEY RESPONSES</small><strong id="date-range">Loading dataset…</strong></div>
+            </div>
+          </section>
+
+          <section class="filter-panel" aria-label="Dashboard filters">
+            <div class="filter-intro">
+              <span class="filter-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M7 12h10m-7 7h4"/></svg></span>
+              <div><strong>Explore the data</strong><small id="filter-summary">Showing all survey responses</small></div>
+            </div>
+            <label class="filter-control">
+              <span>SECTION</span>
+              <select id="section-filter" aria-label="Filter by survey section"><option value="all">All sections</option></select>
+            </label>
+            <label class="filter-control">
+              <span>CATEGORY</span>
+              <select id="category-filter" aria-label="Choose a category filter">
+                <option value="none">All categories</option>
+                <option value="ai">AI coding use</option>
+                <option value="language">Programming language</option>
+                <option value="ipl">IPL team</option>
+                <option value="food">Food preference</option>
+                <option value="drink">Drink preference</option>
+                <option value="music">Music platform</option>
+                <option value="singer">Favourite singer</option>
+              </select>
+            </label>
+            <label class="filter-control value-filter-control" id="value-filter-wrap" hidden>
+              <span>VALUE</span>
+              <select id="value-filter" aria-label="Filter by category value"></select>
+            </label>
+            <button class="reset-button" id="reset-filters" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8m0-5v5h5"/></svg>
+              Reset
+            </button>
+          </section>
+
+          <section class="metric-grid" aria-label="Key survey metrics">
+            <article class="metric-card metric-purple">
+              <div class="metric-top"><span class="metric-label">TOTAL RESPONDENTS</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 11v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div>
+              <div class="metric-value" id="metric-total">—</div>
+              <div class="metric-foot"><span class="metric-dot"></span><span id="metric-total-foot">Responses in current view</span></div>
+              <div class="metric-spark spark-purple"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="metric-card metric-pink">
+              <div class="metric-top"><span class="metric-label">AI ADOPTION</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42M3 12h2m14 0h2M5.64 18.36l1.42-1.42m9.88-9.88 1.42-1.42"/><circle cx="12" cy="12" r="5"/></svg></span></div>
+              <div class="metric-value" id="metric-ai">—</div>
+              <div class="metric-foot"><span class="metric-dot"></span><span id="metric-ai-foot">Yes or sometimes</span></div>
+              <div class="metric-spark spark-pink"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="metric-card metric-blue">
+              <div class="metric-top"><span class="metric-label">PYTHON COMFORT</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c-2 0-3 .8-3 2v2h6v1H7a3 3 0 0 0-3 3v4c0 1.7 1.3 3 3 3h2v-3c0-1.1.9-2 2-2h6a3 3 0 0 0 3-3V5c0-2-1.8-3-4-3h-4Zm-1 3.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/><path d="M12 22c2 0 3-.8 3-2v-2H9v-1h8a3 3 0 0 0 3-3v-1h-2v1c0 1.1-.9 2-2 2h-6a3 3 0 0 0-3 3v1c0 2 1.8 3 4 3h1Zm1-3.5a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z"/></svg></span></div>
+              <div class="metric-value" id="metric-python">—<small>/ 5</small></div>
+              <div class="metric-foot"><span class="metric-dot"></span><span>Average self-rating</span></div>
+              <div class="metric-spark spark-blue"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="metric-card metric-cyan">
+              <div class="metric-top"><span class="metric-label">GIT FAMILIARITY</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7 15.3 6.3M8.7 13.3l6.6 4.4"/></svg></span></div>
+              <div class="metric-value" id="metric-git">—<small>/ 5</small></div>
+              <div class="metric-foot"><span class="metric-dot"></span><span>Average self-rating</span></div>
+              <div class="metric-spark spark-cyan"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="metric-card metric-orange">
+              <div class="metric-top"><span class="metric-label">DAILY SCREEN TIME</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 9h4m-4 4h7"/></svg></span></div>
+              <div class="metric-value" id="metric-screen">—<small> hrs</small></div>
+              <div class="metric-foot"><span class="metric-dot"></span><span>Average reported per day</span></div>
+              <div class="metric-spark spark-orange"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="metric-card metric-green">
+              <div class="metric-top"><span class="metric-label">SLEEP LAST NIGHT</span><span class="metric-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.3A8.5 8.5 0 0 1 8.7 3.6 8.5 8.5 0 1 0 20.4 15.3Z"/></svg></span></div>
+              <div class="metric-value" id="metric-sleep">—<small> hrs</small></div>
+              <div class="metric-foot"><span class="metric-dot"></span><span>Average reported last night</span></div>
+              <div class="metric-spark spark-green"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+          </section>
+
+          <section class="section-block" id="technology">
+            <div class="section-heading">
+              <div><span class="section-kicker">01 — THE TOOLKIT</span><h2>AI &amp; technology</h2><p>How students are already working with AI-powered tools.</p></div>
+            </div>
+            <div class="chart-grid two-column">
+              <article class="panel chart-panel">
+                <div class="panel-heading"><div><h3>AI coding adoption</h3><p>Reported use of AI tools for coding</p></div><span class="panel-tag">AI USAGE</span></div>
+                <div class="chart-wrap chart-donut"><canvas id="ai-chart" aria-label="AI coding adoption doughnut chart"></canvas></div>
+                <div class="chart-caption"><span class="legend-dot purple-dot"></span> Yes <span class="legend-dot pink-dot"></span> Sometimes <span class="legend-dot muted-dot"></span> No</div>
+              </article>
+              <article class="panel insight-panel">
+                <div class="insight-glow"></div>
+                <div class="insight-label"><span class="sparkle">✦</span> A SIGNAL WORTH NOTICING</div>
+                <div class="insight-stat" id="ai-insight-stat">—<span>%</span></div>
+                <h3>are already exploring AI for code</h3>
+                <p>They use AI either regularly or sometimes. That makes responsible prompting, reviewing generated code, and debugging with AI valuable skills to practise.</p>
+                <div class="insight-divider"></div>
+                <div class="mini-stat-row"><span><i class="mini-dot yes-dot"></i> Yes</span><strong id="ai-yes-count">—</strong><span><i class="mini-dot sometimes-dot"></i> Sometimes</span><strong id="ai-sometimes-count">—</strong></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block" id="skills">
+            <div class="section-heading">
+              <div><span class="section-kicker">02 — THE LEARNING CURVE</span><h2>Programming skills</h2><p>Languages students gravitate toward, alongside their self-rated confidence.</p></div>
+            </div>
+            <div class="chart-grid two-column">
+              <article class="panel chart-panel">
+                <div class="panel-heading"><div><h3>Favourite programming languages</h3><p>Exact responses, grouped for readability</p></div><span class="panel-tag">TOP CHOICES</span></div>
+                <div class="chart-wrap"><canvas id="language-chart" aria-label="Programming language preference bar chart"></canvas></div>
+                <p class="panel-note">“Other” combines less common written-in answers. Blank answers are omitted from this chart, not from the source data.</p>
+              </article>
+              <article class="panel chart-panel">
+                <div class="panel-heading"><div><h3>Python vs Git confidence</h3><p>Number of responses at each self-rating</p></div><span class="panel-tag">1–5 SCALE</span></div>
+                <div class="chart-wrap"><canvas id="skills-chart" aria-label="Python and Git skill rating distribution"></canvas></div>
+                <div class="score-chips"><span>Python avg <strong id="python-chart-mean">—</strong></span><span>Git avg <strong id="git-chart-mean">—</strong></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block" id="preferences">
+            <div class="section-heading">
+              <div><span class="section-kicker">03 — LITTLE THINGS, BIG OPINIONS</span><h2>Student preferences</h2><p>Food, music, and the small choices that bring this cohort together.</p></div>
+            </div>
+            <div class="chart-grid three-column">
+              <article class="panel chart-panel">
+                <div class="panel-heading"><div><h3>Forever-food pick</h3><p>One dish, for life</p></div><span class="panel-tag">FOOD</span></div>
+                <div class="chart-wrap chart-donut small-donut"><canvas id="food-chart" aria-label="Food preference doughnut chart"></canvas></div>
+                <div class="center-callout" id="food-leader">Biryani leads</div>
+              </article>
+              <article class="panel chart-panel">
+                <div class="panel-heading"><div><h3>What’s in the cup?</h3><p>Drink preference split</p></div><span class="panel-tag">DRINKS</span></div>
+                <div class="chart-wrap"><canvas id="drink-chart" aria-label="Coffee, chai, and neither preference chart"></canvas></div>
+              </article>
+              <article class="panel chart-panel">
+                <div class="panel-heading"><div><h3>Music platform mix</h3><p>Multiple platforms could be selected</p></div><span class="panel-tag">MULTI-SELECT</span></div>
+                <div class="chart-wrap"><canvas id="music-chart" aria-label="Music platform selections chart"></canvas></div>
+                <p class="panel-note">Counts represent selections, not unique students; totals can exceed respondents.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block" id="entertainment">
+            <div class="section-heading">
+              <div><span class="section-kicker">04 — FANDOM &amp; SOUNDTRACKS</span><h2>Sports &amp; entertainment</h2><p>Team loyalty, favourite voices, and the section-by-section story.</p></div>
+            </div>
+            <div class="chart-grid two-column">
+              <article class="panel chart-panel">
+                <div class="panel-heading"><div><h3>IPL team preferences</h3><p>Distribution of non-blank responses</p></div><span class="panel-tag">IPL</span></div>
+                <div class="chart-wrap"><canvas id="ipl-chart" aria-label="IPL team preferences chart"></canvas></div>
+                <div class="data-callout"><span class="callout-indicator"></span><span id="ipl-data-note">Loading response counts…</span></div>
+              </article>
+              <article class="panel chart-panel">
+                <div class="panel-heading"><div><h3>Most-mentioned singers</h3><p>Top exact-text answers</p></div><span class="panel-tag">TOP 8</span></div>
+                <div class="chart-wrap"><canvas id="singer-chart" aria-label="Most mentioned singers horizontal bar chart"></canvas></div>
+                <p class="panel-note">Names are counted as entered; spelling variants remain separate.</p>
+              </article>
+              <article class="panel chart-panel full-width">
+                <div class="panel-heading"><div><h3>RCB support by section</h3><p>Share of valid IPL answers, with response counts</p></div><span class="panel-tag">SECTION COMPARISON</span></div>
+                <div class="chart-wrap chart-medium"><canvas id="section-rcb-chart" aria-label="RCB popularity by survey section"></canvas></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block" id="lifestyle">
+            <div class="section-heading">
+              <div><span class="section-kicker">05 — THE DAILY RHYTHM</span><h2>Lifestyle analysis</h2><p>Explore the relationship between last night’s sleep and daily screen time.</p></div>
+            </div>
+            <div class="chart-grid lifestyle-grid">
+              <article class="panel chart-panel">
+                <div class="panel-heading"><div><h3>Screen time vs sleep</h3><p>Each point represents one response with both values present</p></div><span class="panel-tag">CORRELATION</span></div>
+                <div class="chart-wrap chart-medium"><canvas id="lifestyle-chart" aria-label="Screen time versus sleep scatter plot"></canvas></div>
+                <div class="correlation-footer"><span class="correlation-value" id="screen-sleep-correlation">r = —</span><span class="correlation-n" id="screen-sleep-n">n = —</span><span class="correlation-caveat">Correlation does not prove causation.</span></div>
+              </article>
+              <aside class="panel correlation-card">
+                <div class="correlation-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6"/></svg></div>
+                <span class="panel-tag">PEARSON CORRELATION</span>
+                <h3>Two signals.<br /><span>One question.</span></h3>
+                <div class="correlation-item"><div><span>Python ↔ Git</span><small>Self-rated skill levels</small></div><strong id="python-git-correlation">r = —</strong></div>
+                <div class="correlation-item"><div><span>Screen ↔ Sleep</span><small>Daily hours reported</small></div><strong id="screen-sleep-correlation-small">r = —</strong></div>
+                <p>These are associations in self-reported responses—not evidence that one measure causes another. Unusual values may affect the estimates.</p>
+              </aside>
+            </div>
+          </section>
+
+          <section class="section-block" id="insights">
+            <div class="section-heading">
+              <div><span class="section-kicker">06 — THE TAKEAWAYS</span><h2>Smart insights</h2><p>Findings calculated from the current filtered response set.</p></div>
+            </div>
+            <div class="insight-grid" id="smart-insights"></div>
+            <div class="quality-panel panel">
+              <div class="quality-heading">
+                <div><span class="section-kicker">TRANSPARENCY FIRST</span><h3>Data quality monitor</h3><p>Potential issues are flagged for review; the original CSV values are never overwritten.</p></div>
+                <span class="quality-count" id="quality-count">— flags</span>
+              </div>
+              <div class="quality-grid" id="quality-grid"></div>
+              <div class="quality-warning" id="ipl-discrepancy">
+                <span class="warning-icon">!</span>
+                <span><strong>Count check:</strong> The CSV has 3 named teams outside RCB, CSK, and Mumbai Indians, plus 9 blank team answers. “Other teams: 12” is not a valid response count.</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section-block explorer-section" id="explorer">
+            <div class="section-heading explorer-heading">
+              <div><span class="section-kicker">07 — GET CLOSER TO THE DATA</span><h2>Data explorer</h2><p>Search, sort, inspect original answers, or export the filtered rows.</p></div>
+              <button class="export-button" id="export-button" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>
+                Download CSV
+              </button>
+            </div>
+            <article class="panel table-panel">
+              <div class="table-toolbar">
+                <label class="search-box">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+                  <input id="table-search" type="search" placeholder="Search any answer..." aria-label="Search survey data" />
+                  <kbd>Ctrl K</kbd>
+                </label>
+                <span class="table-total" id="table-total">Showing —</span>
+              </div>
+              <div class="table-scroll">
+                <table id="survey-table">
+                  <thead><tr id="table-head"></tr></thead>
+                  <tbody id="table-body"></tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <span id="page-info">—</span>
+                <div class="pagination">
+                  <label class="page-size-label">Rows
+                    <select id="page-size" aria-label="Rows per page"><option>10</option><option>25</option><option>50</option></select>
+                  </label>
+                  <button class="page-button" id="page-prev" type="button" aria-label="Previous page">‹</button>
+                  <span class="page-number" id="page-number">1 / 1</span>
+                  <button class="page-button" id="page-next" type="button" aria-label="Next page">›</button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <footer class="page-footer">
+            <span><i class="footer-pulse"></i> Powered by the original Class survey.csv</span>
+            <span>103 responses <b>·</b> Self-reported survey data <b>·</b> InsightLab</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <noscript><div class="noscript-message">This dashboard needs JavaScript enabled to load and analyze the CSV.</div></noscript>
+  </body>
+</html>
